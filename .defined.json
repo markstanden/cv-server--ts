@@ -1,5 +1,5 @@
 {
-    "version": "a9c696ad2bbd",
+    "version": "c67a11c07de6",
     "node": {
         "checks": [
             { "name": "test", "command": "npm run vitest-unit-only" },
