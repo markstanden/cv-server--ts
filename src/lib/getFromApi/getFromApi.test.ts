@@ -29,26 +29,33 @@ describe.concurrent("getCV", async () => {
         ["/base_path", "id_id"],
     ])("calls the fetcher with the path: %s/%s'", async (basePath, path) => {
         it.concurrent("fetcher called with correct path", async () => {
+            // Arrange
             const mockFetcher = fakeFetcher();
-
             const getCV = await getFromApiFactory<object>(
                 mockFetcher.fetch,
                 basePath,
             );
+
+            // Act
             await getCV(path);
 
+            // Assert
             expect(mockFetcher.calledWith()).equals(`${basePath}/${path}`);
         });
 
         it.concurrent(
             "should return return pojo with expected result",
             async ({ expect }) => {
+                // Arrange
                 const getCV = await getFromApiFactory<{ path: string }>(
                     fakeFetcher().fetch,
                     basePath,
                 );
+
+                // Act
                 const result = await getCV(path);
 
+                // Assert
                 expect(result).toMatchObject({ path: `${basePath}/${path}` });
             },
         );

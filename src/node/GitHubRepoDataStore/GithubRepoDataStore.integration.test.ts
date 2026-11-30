@@ -21,12 +21,15 @@ describe.concurrent("GithubRepoDataStore", async () => {
         "with a correct branch name fetches test data",
         async () => {
             it.concurrent("should fetch CV data", async ({ expect }) => {
+                // Arrange
                 const githubDataStore =
                     makeGithubDataStoreFromEnvironment<CV>();
                 const id = getTargetBranchFromEnvironment();
 
+                // Act
                 const result = await githubDataStore.getByID(id);
 
+                // Assert
                 expect(result).toMatchObject({
                     coverLetter: {},
                     user: {},
@@ -40,6 +43,10 @@ describe.concurrent("GithubRepoDataStore", async () => {
     describe.concurrent(
         "check required environment variables are available",
         async () => {
+            // Why use ambient-environment here: this preflight test asserts
+            // the caller-supplied integration configuration is present; the
+            // suite is run through netlify dev:exec, which injects these
+            // variables from the environment before the test starts.
             it.each([
                 "GITHUB_USERNAME",
                 "GITHUB_REPO",
@@ -50,8 +57,10 @@ describe.concurrent("GithubRepoDataStore", async () => {
             ])(
                 "environment variable %s should be available",
                 async (envKey) => {
+                    // Act
                     const result = process.env[envKey];
 
+                    // Assert
                     expect(result).toBeTruthy();
                 },
             );

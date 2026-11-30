@@ -6,11 +6,14 @@ describe.concurrent("OnlyAlphas", async () => {
         it.each(["test", "test123", "1test23", "12test3", "123test"])(
             "should return the input (%s) unaltered",
             (input) => {
+                // Arrange
                 const expected = input;
-
                 const onlyAlphas = OnlyAlphas.strict();
+
+                // Act
                 const result = onlyAlphas.sanitise(input);
 
+                // Assert
                 expect(result).toEqual(expected);
             },
         );
@@ -20,11 +23,14 @@ describe.concurrent("OnlyAlphas", async () => {
         it.each(["TEST", "TEST123", "1TEST23", "12TEST3", "123TEST"])(
             "should return the input (%s) unaltered",
             (input) => {
+                // Arrange
                 const expected = input;
-
                 const onlyAlphas = OnlyAlphas.strict();
+
+                // Act
                 const result = onlyAlphas.sanitise(input);
 
+                // Assert
                 expect(result).toEqual(expected);
             },
         );
@@ -45,11 +51,14 @@ describe.concurrent("OnlyAlphas", async () => {
                 "12TEst3",
                 "1TEst23",
             ])("should return the input (%s) unaltered", (input) => {
+                // Arrange
                 const expected = input;
-
                 const onlyAlphas = OnlyAlphas.strict();
+
+                // Act
                 const result = onlyAlphas.sanitise(input);
 
+                // Assert
                 expect(result).toEqual(expected);
             });
         },
@@ -67,9 +76,13 @@ describe.concurrent("OnlyAlphas", async () => {
             ])(
                 "should return the input (%s) with the non-alpha character removed (%s)",
                 (input, expected) => {
+                    // Arrange
                     const onlyAlphas = OnlyAlphas.strict();
+
+                    // Act
                     const result = onlyAlphas.sanitise(input);
 
+                    // Assert
                     expect(result).toEqual(expected);
                 },
             );
@@ -82,9 +95,13 @@ describe.concurrent("OnlyAlphas", async () => {
             ])(
                 "should remove non-alphas from anywhere in the input string (%s)",
                 (input, expected) => {
+                    // Arrange
                     const onlyAlphas = OnlyAlphas.strict();
+
+                    // Act
                     const result = onlyAlphas.sanitise(input);
 
+                    // Assert
                     expect(result).toEqual(expected);
                 },
             );
@@ -96,9 +113,13 @@ describe.concurrent("OnlyAlphas", async () => {
             ])(
                 "should remove multiple non-alphas from anywhere in the input string (%s)",
                 (input, expected) => {
+                    // Arrange
                     const onlyAlphas = OnlyAlphas.strict();
+
+                    // Act
                     const result = onlyAlphas.sanitise(input);
 
+                    // Assert
                     expect(result).toEqual(expected);
                 },
             );
@@ -116,9 +137,13 @@ describe.concurrent("OnlyAlphas", async () => {
             ])(
                 "should return the input (%s) if the non-alphanumeric is in the additional matcher",
                 (input, expected) => {
+                    // Arrange
                     const onlyAlphas = OnlyAlphas.and(/[-_!]/);
+
+                    // Act
                     const result = onlyAlphas.sanitise(input);
 
+                    // Assert
                     expect(result).toEqual(expected);
                 },
             );
@@ -132,9 +157,13 @@ describe.concurrent("OnlyAlphas", async () => {
             ])(
                 "should return the input (%s) without illegal characters if the non-alphanumeric is not in the additional matcher",
                 (input, expected) => {
+                    // Arrange
                     const onlyAlphas = OnlyAlphas.and(/[-_!]/);
+
+                    // Act
                     const result = onlyAlphas.sanitise(input);
 
+                    // Assert
                     expect(result).toEqual(expected);
                 },
             );
