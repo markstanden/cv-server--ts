@@ -1,5 +1,6 @@
 {
     "version": "c67a11c07de6",
+    "seed": ["editorconfig", "gitattributes", "agentsBlock", "workflow"],
     "node": {
         "checks": [
             { "name": "test", "command": "npm run vitest-unit-only" },
