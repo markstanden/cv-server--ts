@@ -3,6 +3,7 @@ import { OnlyAlphas } from "./OnlyAlphas.ts";
 
 describe.concurrent("OnlyAlphas", async () => {
     describe.concurrent("given a lowercase alphanumeric input", async () => {
+        // Why not use property here: the rows are the documented lowercase input shapes.
         it.each(["test", "test123", "1test23", "12test3", "123test"])(
             "should return the input (%s) unaltered",
             (input) => {
@@ -20,6 +21,7 @@ describe.concurrent("OnlyAlphas", async () => {
     });
 
     describe.concurrent("given a uppercase alphanumeric input", async () => {
+        // Why not use property here: the rows are the documented uppercase input shapes.
         it.each(["TEST", "TEST123", "1TEST23", "12TEST3", "123TEST"])(
             "should return the input (%s) unaltered",
             (input) => {
@@ -38,6 +40,7 @@ describe.concurrent("OnlyAlphas", async () => {
     describe.concurrent(
         "given a mixed upper/lowercase alphanumeric input",
         async () => {
+            // Why not use property here: the rows are the documented mixed-case input shapes.
             it.each([
                 "Test",
                 "tEst",
@@ -67,6 +70,7 @@ describe.concurrent("OnlyAlphas", async () => {
     describe.concurrent(
         "given an input with a single non-alphanumeric character",
         async () => {
+            // Why not use property here: the rows pin one non-alphanumeric character per position.
             it.each([
                 ["ab@cd", "abcd"],
                 ["ab!cd", "abcd"],
@@ -86,6 +90,7 @@ describe.concurrent("OnlyAlphas", async () => {
                     expect(result).toEqual(expected);
                 },
             );
+            // Why not use property here: the rows pin the documented non-alphanumeric placements.
             it.each([
                 ["<abcd", "abcd"],
                 ["a<bcd", "abcd"],
@@ -106,6 +111,7 @@ describe.concurrent("OnlyAlphas", async () => {
                 },
             );
 
+            // Why not use property here: the rows are the documented nested non-alphanumeric cases.
             it.each([
                 ["<!a<b!c>d!>", "abcd"],
                 ["<<a<<b<!>c>>d>>", "abcd"],
@@ -128,6 +134,7 @@ describe.concurrent("OnlyAlphas", async () => {
     describe.concurrent(
         "given non alphanumeric characters with extended matchers",
         async () => {
+            // Why not use property here: the rows are the documented extended-matcher characters.
             it.each([
                 ["ab-cd123", "ab-cd123"],
                 ["ab_cd123", "ab_cd123"],
@@ -148,6 +155,7 @@ describe.concurrent("OnlyAlphas", async () => {
                 },
             );
 
+            // Why not use property here: the rows are the documented excluded characters.
             it.each([
                 ["ab^cd123", "abcd123"],
                 ["ab$cd123", "abcd123"],

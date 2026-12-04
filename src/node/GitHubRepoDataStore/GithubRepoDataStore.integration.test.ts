@@ -47,6 +47,7 @@ describe.concurrent("GithubRepoDataStore", async () => {
             // the caller-supplied integration configuration is present; the
             // suite is run through netlify dev:exec, which injects these
             // variables from the environment before the test starts.
+            // Why not use property here: the rows are the documented required integration variables.
             it.each([
                 "GITHUB_USERNAME",
                 "GITHUB_REPO",
