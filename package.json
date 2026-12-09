@@ -9,6 +9,7 @@
         "build": "tsc && vite build",
         "test": "netlify dev:exec npm run vitest-all",
         "testint": "netlify dev:exec npm run vitest-integration-only",
+        "test:coverage": "vitest run -c ./vitest.unit.config.ts --coverage --coverage.reporter=lcov --coverage.reportsDirectory=coverage --coverage.include='src/**/*.{ts,tsx}' --coverage.include='netlify/**/*.ts' --coverage.exclude='**/*.test.ts' --coverage.exclude='**/*.d.ts'",
         "vitest-all": "vitest -c ./vitest.all.config.ts",
         "vitest-integration-only": "vitest -c ./vitest.integration.config.ts",
         "vitest-unit-only": "vitest -c ./vitest.unit.config.ts"
@@ -19,6 +20,7 @@
     "devDependencies": {
         "@tailwindcss/postcss": "^4.3.5",
         "@types/node": "^26.6.6",
+        "@vitest/coverage-v8": "^5.1.2",
         "autoprefixer": "^10.6.2",
         "netlify-cli": "^27.19.0",
         "postcss": "^8.5.33",
