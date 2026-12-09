@@ -1,6 +1,13 @@
 {
-    "version": "609b5367bf8c",
+    "version": "221aaddc4ee6",
     "seed": ["editorconfig", "gitattributes", "agentsBlock", "workflow"],
+    "coverage": {
+        "node": {
+            "command": "npm run test:coverage",
+            "minimums": { "line": 18, "branch": 20, "function": 21 },
+            "satisfies": { "package": "", "check": "test" }
+        }
+    },
     "node": {
         "checks": [
             { "name": "test", "command": "npm run vitest-unit-only" },
