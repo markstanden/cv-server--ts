@@ -1,17 +1,35 @@
 {
-    "version": "221aaddc4ee6",
+    "version": "f10031a5f817",
     "seed": ["editorconfig", "gitattributes", "agentsBlock", "workflow"],
     "coverage": {
         "node": {
             "command": "npm run test:coverage",
-            "minimums": { "line": 18, "branch": 20, "function": 21 },
-            "satisfies": { "package": "", "check": "test" }
+            "minimums": {
+                "line": 99,
+                "branch": 99,
+                "function": 99
+            },
+            "fileMinimums": {
+                "line": 99,
+                "branch": 99,
+                "function": 99
+            },
+            "satisfies": {
+                "package": "",
+                "check": "test"
+            }
         }
     },
     "node": {
         "checks": [
-            { "name": "test", "command": "npm run vitest-unit-only" },
-            { "name": "build", "command": "npm run build" }
+            {
+                "name": "test",
+                "command": "npm run vitest-unit-only"
+            },
+            {
+                "name": "build",
+                "command": "npm run build"
+            }
         ]
     }
 }
