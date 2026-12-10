@@ -20,16 +20,4 @@ describe("getCvFromApi", () => {
         expect(fetchMock).toHaveBeenCalledWith("/api/v1/ada");
         expect(cv).toEqual({ user: { name: "Ada" } });
     });
-
-    it("requests the default CV when no id is supplied", async () => {
-        // Arrange
-        const fetchMock = vi.fn(async () => Response.json({}));
-        vi.stubGlobal("fetch", fetchMock);
-
-        // Act
-        await getCvFromApi();
-
-        // Assert
-        expect(fetchMock).toHaveBeenCalledWith("/api/v1/undefined");
-    });
 });

@@ -6,14 +6,17 @@ const renderPage =
 
 vi.mock("./frontend/renderPage/renderPage.ts", () => ({ renderPage }));
 
+document.body.innerHTML = '<div id="app"></div>';
+await import("./main.ts");
+const app = document.getElementById("app");
+
 beforeEach(() => {
-    document.body.innerHTML = '<div id="app"></div>';
+    app?.replaceChildren();
+    history.pushState({}, "", "/");
     renderPage.mockReset();
-    vi.resetModules();
 });
 
-async function loadMain() {
-    await import("./main.ts");
+async function dispatchPageLoad() {
     dispatchEvent(new Event("DOMContentLoaded"));
 }
 
@@ -21,17 +24,17 @@ describe("main", () => {
     it("renders the page for the first path segment", async () => {
         // Arrange
         renderPage.mockResolvedValue(undefined);
+        history.pushState({}, "", "/blog/post");
 
         // Act
-        await loadMain();
+        await dispatchPageLoad();
 
         // Assert
         await vi.waitFor(() => {
             expect(renderPage).toHaveBeenCalledOnce();
         });
-        expect(renderPage.mock.calls[0]?.[0]).toBe(
-            document.getElementById("app"),
-        );
+        expect(renderPage.mock.calls[0]?.[0]).toBe(app);
+        expect(renderPage.mock.calls[0]?.[1]).toBe("blog");
     });
 
     it("shows the loader and removes it once the page loads", async () => {
@@ -43,7 +46,7 @@ describe("main", () => {
         });
 
         // Act
-        await loadMain();
+        await dispatchPageLoad();
 
         // Assert
         await vi.waitFor(() => {
@@ -56,7 +59,7 @@ describe("main", () => {
         renderPage.mockRejectedValue(new Error("boom"));
 
         // Act
-        await loadMain();
+        await dispatchPageLoad();
 
         // Assert
         await vi.waitFor(() => {
