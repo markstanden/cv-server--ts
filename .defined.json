@@ -5,14 +5,14 @@
         "node": {
             "command": "npm run test:coverage",
             "minimums": {
-                "line": 99,
-                "branch": 99,
-                "function": 99
+                "line": 100,
+                "branch": 100,
+                "function": 100
             },
             "fileMinimums": {
-                "line": 99,
-                "branch": 99,
-                "function": 99
+                "line": 100,
+                "branch": 100,
+                "function": 100
             },
             "satisfies": {
                 "package": "",
