@@ -26,3 +26,5 @@ coverage
 
 # Local Netlify folder
 .netlify
+.mutation-testing/
+stryker-output-*.json
