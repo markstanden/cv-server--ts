@@ -1,6 +1,4 @@
-import { execSync } from "node:child_process";
 import { cpus } from "node:os";
-import { resolve } from "node:path";
 
 /**
  * StrykerJS config for the cv-server mutation audit.
@@ -14,8 +12,6 @@ import { resolve } from "node:path";
  * is the same selection the repo's unit run uses: the GitHub integration test
  * stays out (it needs the network and `netlify dev`).
  */
-
-const repoRoot = resolve(import.meta.dirname, "../..");
 
 /**
  * The audit's Stryker options: scope, coverage, timeouts and artefact paths.
