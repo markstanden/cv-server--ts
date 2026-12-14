@@ -55,11 +55,12 @@ npm --prefix tools/mutation test
 
 Excluded from mutation:
 
-| Pattern                    | Why                                     | Cost |
-| -------------------------- | --------------------------------------- | ---- |
-| `**/*.test.ts{,x}`         | tests                                   | none |
-| `**/*.d.ts`                | type-only declarations, no runtime      | none |
-| `**/*.integration.test.ts` | network + `netlify dev`, not in-process | none |
+| Pattern                    | Why                                                                 | Cost |
+| -------------------------- | ------------------------------------------------------------------- | ---- |
+| `**/*.test.ts{,x}`         | tests                                                               | none |
+| `**/*.d.ts`                | type-only declarations, no runtime                                  | none |
+| `**/*.integration.test.ts` | network + `netlify dev`, not in-process                             | none |
+| `src/frontend/sections/**` | presentation markup/data tables, guarded by 100% coverage and tests | none |
 
 The test runner is Vitest with `vitest.unit.config.ts`, the same selection as
 `npm run vitest-unit-only`, so the GitHub integration test is out of the run.

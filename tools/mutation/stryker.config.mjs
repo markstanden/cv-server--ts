@@ -32,14 +32,19 @@ export default {
         "!**/*.test.tsx",
         "!**/*.d.ts",
         "!**/*.integration.test.ts",
+        // Presentation markup and authored content tables: covered by the
+        // 100% coverage floor and landmark rendering tests rather than scored
+        // as branch logic by the mutation audit.
+        "!src/frontend/sections/**",
     ],
     coverageAnalysis: "perTest",
     reporters: ["json", "clear-text"],
     concurrency: Math.max(1, cpus().length - 2),
     // Audit-comparability pins: a mutant timeout is
     // timeoutFactor * dry-run net time + timeoutMS, so changing either makes
-    // two runs incomparable. Pin them per campaign.
-    timeoutMS: 5000,
+    // two runs incomparable. Pin them per campaign; 10,000 ms matches the
+    // 2026-12-13 estate default.
+    timeoutMS: 10000,
     timeoutFactor: 0.1,
     dryRunTimeoutMinutes: 20,
     thresholds: { high: 100, low: 0, break: null },
