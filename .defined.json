@@ -1,5 +1,5 @@
 {
-    "version": "5ec183f7dbf7",
+    "version": "0aaec0233775",
     "seed": ["editorconfig", "gitattributes", "agentsBlock", "workflow"],
     "purity": {
         "effects": {
@@ -28,6 +28,13 @@
                 "branch": 100,
                 "function": 100
             },
+            "source": ["src/**/*.ts", "src/**/*.tsx", "netlify/**/*.ts"],
+            "exclude": [
+                "**/*.test.ts",
+                "**/*.test.tsx",
+                "**/*.d.ts",
+                "**/*.integration.test.ts"
+            ],
             "satisfies": {
                 "package": "",
                 "check": "test"
