@@ -140,7 +140,6 @@ describe.concurrent("OnlyAlphas", async () => {
                 ["ab_cd123", "ab_cd123"],
                 ["abcd!123", "abcd!123"],
                 ["abcd123", "abcd123"],
-                ["abcd123", "abcd123"],
             ])(
                 "should return the input (%s) if the non-alphanumeric is in the additional matcher",
                 (input, expected) => {

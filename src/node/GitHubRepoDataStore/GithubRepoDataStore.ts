@@ -32,7 +32,7 @@ export class GithubRepoDataStore<DATA> implements ReadOnlyDataStore<DATA> {
         apiKey: string;
     }) {
         if (!userName || !repoName || !filename || !apiKey) {
-            throw Error("Invalid Arguments");
+            throw new Error("Invalid Arguments");
         }
 
         this.apiKey = apiKey;

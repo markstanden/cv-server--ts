@@ -38,7 +38,7 @@ export async function renderPage(
     frag.appendChild(ExperienceSection.create(experienceSection).render());
 
     if (!Array.isArray(sections)) {
-        throw new Error("renderPage: sections is not an array");
+        throw new TypeError("renderPage: sections is not an array");
     }
 
     for (const section of sections) {
