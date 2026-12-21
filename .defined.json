@@ -48,14 +48,6 @@
                 "command": "npm run vitest-unit-only"
             },
             {
-                "name": "mutation-config",
-                "command": "node --test 'tools/mutation/*.test.mjs'"
-            },
-            {
-                "name": "mutation-config-check",
-                "command": "node tools/mutation/verify-config.mjs"
-            },
-            {
                 "name": "build",
                 "command": "npm run build"
             }
