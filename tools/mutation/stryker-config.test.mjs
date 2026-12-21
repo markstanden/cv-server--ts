@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { parseConcurrency } from "./stryker-config.mjs";
+import { baseConfig, parseConcurrency } from "./stryker-config.mjs";
 
 // Why not use property here: fixed parser boundaries pin the regex and
 // safe-integer branches; generated digits mostly repeat the same success path.
@@ -45,5 +45,36 @@ for (const raw of INVALID_CONCURRENCY) {
             name: "TypeError",
             message: `MUTATION_CONCURRENCY must be a positive integer; got: ${raw}`,
         });
+    });
+}
+
+// Why not use property here: fixed config pin table, not a law
+const PINNED_CONFIG = [
+    ["testRunner", "vitest"],
+    ["vitest", { configFile: "vitest.unit.config.ts" }],
+    ["timeoutMS", 10000],
+    ["timeoutFactor", 0.1],
+    ["dryRunTimeoutMinutes", 20],
+    ["thresholds", { high: 100, low: 0, break: null }],
+    ["incremental", false],
+    ["incrementalFile", ".mutation-testing/incremental.json"],
+    ["jsonReporter", { fileName: ".mutation-testing/report.json" }],
+    ["tempDirName", ".mutation-testing/sandbox"],
+    [
+        "ignorePatterns",
+        [
+            ".mutation-testing/**",
+            "coverage/**",
+            "dist/**",
+            ".git/**",
+            "**/node_modules/**",
+        ],
+    ],
+];
+
+for (const [field, expected] of PINNED_CONFIG) {
+    test(`baseConfig pins ${field}`, () => {
+        // Act & Assert
+        assert.deepEqual(baseConfig[field], expected);
     });
 }
