@@ -56,17 +56,24 @@ function baseDefined() {
     return { coverage: { node: { command: COVERAGE_COMMAND } } };
 }
 
+// Why use real-filesystem here: verify-config reads repository files, so each
+// test writes an isolated temporary checkout cleaned by its t.after hook.
 function writeFixture({
     harness = baseHarness(),
     scope = baseScope(),
     defined = baseDefined(),
     strykerConfigTransform = (source) => source,
     removeVitestConfig = false,
+    removeStrykerEntry = false,
 } = {}) {
     const root = mkdtempSync(join(tmpdir(), "mutation-config-"));
     const mutationDir = join(root, "tools", "mutation");
     mkdirSync(mutationDir, { recursive: true });
-    const productionFiles = ["verify-config.mjs", "stryker-config.mjs"];
+    const productionFiles = [
+        "verify-config.mjs",
+        "stryker-config.mjs",
+        ...(removeStrykerEntry ? [] : ["stryker.config.mjs"]),
+    ];
     for (const name of productionFiles) {
         const source = join(MODULE_DIR, name);
         if (name === "stryker-config.mjs") {
@@ -94,7 +101,7 @@ function writeFixture({
 }
 
 function runCheck(root) {
-    // Why use a real process here: verify-config is a CLI entry point; the test
+    // Why use process-spawn here: verify-config is a CLI entry point; the test
     // proves its exit code and diagnostic from a non-git checkout.
     return spawnSync(process.execPath, ["tools/mutation/verify-config.mjs"], {
         cwd: root,
@@ -251,6 +258,16 @@ const CASES = [
             status: 1,
             stream: "stderr",
             fragment: "stryker.command=npx stryker run",
+        },
+    },
+    {
+        behaviour: "rejects a missing StrykerJS entry file",
+        mutate: () => ({ removeStrykerEntry: true }),
+        expected: {
+            status: 1,
+            stream: "stderr",
+            fragment:
+                "missing path stryker.entry=tools/mutation/stryker.config.mjs",
         },
     },
     {

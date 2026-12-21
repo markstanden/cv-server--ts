@@ -21,8 +21,8 @@ const REQUIRED_MUTATE = [
     "!src/frontend/sections/**",
 ];
 const EXPECTED_VITEST_CONFIG = "vitest.unit.config.ts";
-const EXPECTED_STRIKER_COMMAND =
-    "tools/mutation/node_modules/.bin/stryker run tools/mutation/stryker.config.mjs";
+const STRIKER_ENTRY = "tools/mutation/stryker.config.mjs";
+const EXPECTED_STRIKER_COMMAND = `tools/mutation/node_modules/.bin/stryker run ${STRIKER_ENTRY}`;
 const missing = REQUIRED_MUTATE.filter(
     (pattern) => !baseConfig.mutate.includes(pattern),
 );
@@ -51,6 +51,9 @@ if (typeof harness.image !== "string" || !digestPin.test(harness.image)) {
 }
 if (harness.stryker?.cwd !== ".") {
     problems.push(`stryker.cwd=${harness.stryker?.cwd}`);
+}
+if (!existsSync(resolve(repoRoot, STRIKER_ENTRY))) {
+    problems.push(`missing path stryker.entry=${STRIKER_ENTRY}`);
 }
 if (harness.stryker?.command !== EXPECTED_STRIKER_COMMAND) {
     problems.push(`stryker.command=${harness.stryker?.command}`);

@@ -27,6 +27,8 @@ for (const [raw, expected] of CONCURRENCY_CASES) {
     });
 }
 
+// Why not use property here: fixed invalid boundary rows pin the regex and
+// safe-integer rejection branches, not a law
 const INVALID_CONCURRENCY = [
     "0",
     "-1",
@@ -52,6 +54,8 @@ for (const raw of INVALID_CONCURRENCY) {
 const PINNED_CONFIG = [
     ["testRunner", "vitest"],
     ["vitest", { configFile: "vitest.unit.config.ts" }],
+    ["coverageAnalysis", "perTest"],
+    ["reporters", ["json", "clear-text"]],
     ["timeoutMS", 10000],
     ["timeoutFactor", 0.1],
     ["dryRunTimeoutMinutes", 20],
