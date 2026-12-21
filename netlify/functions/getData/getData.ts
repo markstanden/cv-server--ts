@@ -22,7 +22,7 @@ export default async function getData<T>(
 ): Promise<Response> {
     const url = new URL(request.url);
     const pathParts = url.pathname.split("/");
-    const id = pathParts[pathParts.length - 1];
+    const id = pathParts.at(-1);
 
     // If we get here with no ID is provided, return a 400 error
     if (!id) {

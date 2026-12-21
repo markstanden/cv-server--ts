@@ -38,7 +38,7 @@ export class OnlyAlphas implements Sanitiser {
     sanitise(input: string) {
         return input
             .split("")
-            .filter((letter: string) => letter.match(this.matcher))
+            .filter((letter: string) => this.matcher.exec(letter) !== null)
             .join("");
     }
 }
