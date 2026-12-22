@@ -1,9 +1,18 @@
 {
-    "version": "2277dc9ee39d",
+    "version": "6d5532ff4efb",
     "seed": ["editorconfig", "gitattributes", "agentsBlock", "workflow"],
     "purity": {
         "effects": {
-            "scope": ["src/**", "netlify/**"],
+            "scope": [
+                "src/**",
+                "netlify/**",
+                "postcss.config.js",
+                "tailwind.config.ts",
+                "vite.config.ts",
+                "vitest.all.config.ts",
+                "vitest.integration.config.ts",
+                "vitest.unit.config.ts"
+            ],
             "allow": {
                 "netlify/functions/getData/getData.ts": ["network"],
                 "src/frontend/getCvFromApi/getCvFromApi.ts": ["fetch"],
@@ -29,12 +38,7 @@
                 "function": 100
             },
             "source": ["src/**/*.ts", "src/**/*.tsx", "netlify/**/*.ts"],
-            "exclude": [
-                "**/*.test.ts",
-                "**/*.test.tsx",
-                "**/*.d.ts",
-                "**/*.integration.test.ts"
-            ],
+            "exclude": ["**/*.test.ts", "**/*.test.tsx", "**/*.d.ts"],
             "satisfies": {
                 "package": "",
                 "check": "test"
