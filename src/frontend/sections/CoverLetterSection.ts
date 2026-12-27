@@ -12,10 +12,7 @@ export class CoverLetterSection implements Section {
     private readonly signOff: string;
 
     /** Binds the letter and identity data used by the render pass. */
-    constructor(
-        { greeting, text, signOff }: CoverLetter,
-        { name, location, contact }: UserData,
-    ) {
+    constructor({ greeting, text, signOff }: CoverLetter, { name, location, contact }: UserData) {
         this.name = name;
         this.location = location;
         this.contact = contact;

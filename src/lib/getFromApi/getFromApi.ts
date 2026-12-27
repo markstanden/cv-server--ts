@@ -10,9 +10,7 @@ export function getFromApiFactory<RESPONSE>(
     fetcher: (path: string) => Promise<Response> = fetch,
     basePath?: string,
 ): Promise<(path?: string) => Promise<RESPONSE>> {
-    const getFromApi = async function getFromApi(
-        path?: string,
-    ): Promise<RESPONSE> {
+    const getFromApi = async function getFromApi(path?: string): Promise<RESPONSE> {
         const response = await fetcher(`${basePath}/${path}`);
         return (await response.json()) as RESPONSE;
     };

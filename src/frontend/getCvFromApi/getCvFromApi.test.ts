@@ -8,9 +8,7 @@ afterEach(() => {
 describe("getCvFromApi", () => {
     it("requests the identified CV from the site API", async () => {
         // Arrange
-        const fetchMock = vi.fn(async () =>
-            Response.json({ user: { name: "Ada" } }),
-        );
+        const fetchMock = vi.fn(async () => Response.json({ user: { name: "Ada" } }));
         vi.stubGlobal("fetch", fetchMock);
 
         // Act

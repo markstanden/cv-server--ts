@@ -36,9 +36,7 @@ export class ExperienceSection implements Section {
     /** Renders the roles as a heading and a list of articles. */
     render() {
         const headingClass = tw`mb-1 mt-6 border-b-2 border-b-indigo-700 text-xl/8 print:mt-1 print:text-base/6`;
-        const articles = this.items
-            .map((item) => this.renderItem(item))
-            .join("");
+        const articles = this.items.map((item) => this.renderItem(item)).join("");
         return Section.createSection(`
         <h2 class="${headingClass}">${this.title}</h2>
         ${articles}

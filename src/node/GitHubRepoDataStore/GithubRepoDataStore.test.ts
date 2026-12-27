@@ -17,9 +17,9 @@ afterEach(() => {
 describe("GithubRepoDataStore", () => {
     it("rejects an incomplete configuration", () => {
         // Arrange / Act / Assert
-        expect(
-            () => new GithubRepoDataStore({ ...baseOptions, apiKey: "" }),
-        ).toThrow("Invalid Arguments");
+        expect(() => new GithubRepoDataStore({ ...baseOptions, apiKey: "" })).toThrow(
+            "Invalid Arguments",
+        );
     });
 
     it.each(["userName", "repoName", "filename", "apiKey"] as const)(
@@ -147,8 +147,6 @@ describe("GithubRepoDataStore", () => {
         vi.stubEnv("GITHUB_API_KEY", undefined);
 
         // Act / Assert
-        expect(() => GithubRepoDataStore.createFromEnvironment()).toThrow(
-            "Invalid Arguments",
-        );
+        expect(() => GithubRepoDataStore.createFromEnvironment()).toThrow("Invalid Arguments");
     });
 });

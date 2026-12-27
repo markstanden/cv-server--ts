@@ -19,10 +19,7 @@ const userData: UserData = {
 describe("CoverLetterSection", () => {
     it("renders a section element", () => {
         // Arrange / Act
-        const rendered = CoverLetterSection.create(
-            coverLetter,
-            userData,
-        ).render();
+        const rendered = CoverLetterSection.create(coverLetter, userData).render();
 
         // Assert
         expect(rendered.tagName).toBe("SECTION");
@@ -30,10 +27,7 @@ describe("CoverLetterSection", () => {
 
     it("renders the letter and the postal address", () => {
         // Arrange / Act
-        const rendered = CoverLetterSection.create(
-            coverLetter,
-            userData,
-        ).render();
+        const rendered = CoverLetterSection.create(coverLetter, userData).render();
 
         // Assert
         expect(rendered.innerHTML).toContain("<article");
@@ -46,30 +40,22 @@ describe("CoverLetterSection", () => {
 
     it("renders every paragraph in order", () => {
         // Arrange / Act
-        const rendered = CoverLetterSection.create(
-            coverLetter,
-            userData,
-        ).render();
+        const rendered = CoverLetterSection.create(coverLetter, userData).render();
 
         // Assert
         const letterBody = rendered.querySelectorAll("article > div")[1];
-        const paragraphs = [
-            ...(letterBody?.querySelectorAll(":scope > p") ?? []),
-        ].map((paragraph) => paragraph.textContent?.trim());
+        const paragraphs = [...(letterBody?.querySelectorAll(":scope > p") ?? [])].map(
+            (paragraph) => paragraph.textContent?.trim(),
+        );
         expect(paragraphs).toEqual(["First paragraph", "Second paragraph"]);
     });
 
     it("links the email and telephone contact details", () => {
         // Arrange / Act
-        const rendered = CoverLetterSection.create(
-            coverLetter,
-            userData,
-        ).render();
+        const rendered = CoverLetterSection.create(coverLetter, userData).render();
 
         // Assert
-        expect(rendered.innerHTML).toContain(
-            'href="mailto:ada@example.com?subject=CV Review"',
-        );
+        expect(rendered.innerHTML).toContain('href="mailto:ada@example.com?subject=CV Review"');
         expect(rendered.innerHTML).toContain('href="tel:+44 20 0000 0000"');
     });
 });

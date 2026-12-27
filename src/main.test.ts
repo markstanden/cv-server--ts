@@ -1,8 +1,7 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const renderPage =
-    vi.fn<(app: Element | null, key?: string) => Promise<void>>();
+const renderPage = vi.fn<(app: Element | null, key?: string) => Promise<void>>();
 
 vi.mock("./frontend/renderPage/renderPage.ts", () => ({ renderPage }));
 
@@ -63,9 +62,9 @@ describe("main", () => {
 
         // Assert
         await vi.waitFor(() => {
-            expect(
-                document.getElementById("page-loader")?.textContent,
-            ).toContain("Sorry, we couldn't load the page.");
+            expect(document.getElementById("page-loader")?.textContent).toContain(
+                "Sorry, we couldn't load the page.",
+            );
         });
     });
 });
