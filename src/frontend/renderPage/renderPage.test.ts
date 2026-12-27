@@ -62,9 +62,7 @@ describe("renderPage", () => {
         const app = document.getElementById("app");
 
         // Act / Assert
-        await expect(renderPage(app, undefined)).rejects.toThrow(
-            "renderPage: missing page key",
-        );
+        await expect(renderPage(app, undefined)).rejects.toThrow("renderPage: missing page key");
     });
 
     it("throws when the page key is blank", async () => {
@@ -72,9 +70,7 @@ describe("renderPage", () => {
         const app = document.getElementById("app");
 
         // Act / Assert
-        await expect(renderPage(app, "   ")).rejects.toThrow(
-            "renderPage: missing page key",
-        );
+        await expect(renderPage(app, "   ")).rejects.toThrow("renderPage: missing page key");
     });
 
     it("throws when the API returns no data", async () => {
@@ -83,9 +79,7 @@ describe("renderPage", () => {
         getCvFromApi.mockResolvedValue(undefined as unknown as CV);
 
         // Act / Assert
-        await expect(renderPage(app, "ada")).rejects.toThrow(
-            "renderPage: API returned no data",
-        );
+        await expect(renderPage(app, "ada")).rejects.toThrow("renderPage: API returned no data");
     });
 
     it("throws when the sections payload is not an array", async () => {
@@ -114,9 +108,7 @@ describe("renderPage", () => {
         expect(getCvFromApi).toHaveBeenCalledWith("ada");
         expect(app?.className).toBe("mx-4 max-w-5xl");
         expect(app?.querySelectorAll("header")).toHaveLength(1);
-        expect(app?.querySelectorAll("section").length).toBeGreaterThanOrEqual(
-            3,
-        );
+        expect(app?.querySelectorAll("section").length).toBeGreaterThanOrEqual(3);
         expect(app?.textContent).toContain("Ada Lovelace");
         expect(app?.textContent).toContain("Experience");
         expect(app?.textContent).toContain("Education");

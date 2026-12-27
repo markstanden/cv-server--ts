@@ -39,10 +39,7 @@ export class GithubRepoDataStore<DATA> implements ReadOnlyDataStore<DATA> {
 
         const filePath = `${this.getBasePath(basePath)}${filename}`;
 
-        this.instanceTemplate = this.GITHUB_API_TEMPLATE.replace(
-            "%USERNAME%",
-            userName,
-        )
+        this.instanceTemplate = this.GITHUB_API_TEMPLATE.replace("%USERNAME%", userName)
             .replace("%REPO%", repoName)
             .replace("%FILEPATH%", `${filePath}`);
     }

@@ -36,9 +36,7 @@ describe("UserDataSection", () => {
         const rendered = UserDataSection.create(userData).render();
 
         // Assert
-        expect(rendered.innerHTML).toContain(
-            'href="mailto:ada@example.com?subject=CV Review"',
-        );
+        expect(rendered.innerHTML).toContain('href="mailto:ada@example.com?subject=CV Review"');
         expect(rendered.innerHTML).toContain('href="tel:+44 20 0000 0000"');
     });
 

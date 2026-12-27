@@ -67,10 +67,6 @@ describe("ExperienceSection", () => {
         const bullets = [...rendered.querySelectorAll("li")].map((item) =>
             item.textContent?.trim(),
         );
-        expect(bullets).toEqual([
-            "Built the thing",
-            "Fixed the other thing",
-            "Learned the thing",
-        ]);
+        expect(bullets).toEqual(["Built the thing", "Fixed the other thing", "Learned the thing"]);
     });
 });

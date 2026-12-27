@@ -31,10 +31,7 @@ describe.concurrent("getCV", async () => {
         it.concurrent("fetcher called with correct path", async () => {
             // Arrange
             const mockFetcher = fakeFetcher();
-            const getCV = await getFromApiFactory<object>(
-                mockFetcher.fetch,
-                basePath,
-            );
+            const getCV = await getFromApiFactory<object>(mockFetcher.fetch, basePath);
 
             // Act
             await getCV(path);
@@ -43,21 +40,15 @@ describe.concurrent("getCV", async () => {
             expect(mockFetcher.calledWith()).equals(`${basePath}/${path}`);
         });
 
-        it.concurrent(
-            "should return return pojo with expected result",
-            async ({ expect }) => {
-                // Arrange
-                const getCV = await getFromApiFactory<{ path: string }>(
-                    fakeFetcher().fetch,
-                    basePath,
-                );
+        it.concurrent("should return return pojo with expected result", async ({ expect }) => {
+            // Arrange
+            const getCV = await getFromApiFactory<{ path: string }>(fakeFetcher().fetch, basePath);
 
-                // Act
-                const result = await getCV(path);
+            // Act
+            const result = await getCV(path);
 
-                // Assert
-                expect(result).toMatchObject({ path: `${basePath}/${path}` });
-            },
-        );
+            // Assert
+            expect(result).toMatchObject({ path: `${basePath}/${path}` });
+        });
     });
 });
